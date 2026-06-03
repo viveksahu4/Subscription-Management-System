@@ -146,8 +146,6 @@ Audit Logging → AWS CloudTrail → Amazon S3
 
 ## Authors
 
-* Vivek Sahu
-* Ashish Yadav
-* Sanjana Kumari
+Vivek Sahu
 
 AWS Cloud Computing Project – Gym Subscription Management System
