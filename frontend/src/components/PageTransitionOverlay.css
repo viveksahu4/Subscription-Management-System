@@ -1,43 +1,144 @@
+/* =========================================================
+   Snappy Off-White Branded Page Transition Overlay
+   ========================================================= */
 .page-transition-overlay {
   position: fixed;
   inset: 0;
-  background: #2d2d2d;
+  background: rgba(246, 244, 239, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: overlayFadeIn 0.3s ease-out;
+  pointer-events: none;
 }
 
-.page-transition-content {
+.page-transition-overlay.is-entering {
+  animation: ptoFadeIn 0.16s ease-out forwards;
+}
+
+.page-transition-overlay.is-exiting {
+  animation: ptoFadeOut 0.18s ease-in forwards;
+}
+
+/* Top sweep bar */
+.pto-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #ef4444 100%);
+  transform-origin: left;
+  animation: ptoBarSweep 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pto-center-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.4rem 1.85rem;
+  border-radius: 20px;
+  background: #fbfaf7;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  box-shadow: 0 18px 42px rgba(24, 24, 27, 0.1);
+  animation: ptoCardPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pto-ring-wrap {
+  position: relative;
+  width: 66px;
+  height: 66px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.page-transition-icon {
-  width: 80px;
-  height: 80px;
-  animation: iconPulse 1s ease-in-out infinite;
+.pto-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
 }
 
-@keyframes overlayFadeIn {
+.pto-ring-track {
+  fill: none;
+  stroke: #e5e1d8;
+  stroke-width: 4;
+}
+
+.pto-ring-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 214;
+  stroke-dashoffset: 214;
+  animation: ptoRingProgress 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pto-dumbbell {
+  width: 30px;
+  height: 30px;
+  color: #18181b;
+  animation: ptoDumbbellLift 0.42s ease-in-out infinite alternate;
+}
+
+.pto-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.pto-brand-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #18181b;
+  letter-spacing: 0.3px;
+}
+
+.pto-brand-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 2.2px;
+}
+
+@keyframes ptoFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ptoFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ptoBarSweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes ptoCardPop {
   from {
     opacity: 0;
+    transform: scale(0.92) translateY(6px);
   }
   to {
     opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
-@keyframes iconPulse {
-  0%,
-  100% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
+@keyframes ptoRingProgress {
+  from { stroke-dashoffset: 214; }
+  to { stroke-dashoffset: 24; }
+}
+
+@keyframes ptoDumbbellLift {
+  from { transform: translateY(1.5px); }
+  to { transform: translateY(-1.5px); }
 }

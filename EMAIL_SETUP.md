@@ -21,9 +21,9 @@
 1. Open `backend/.env` file
 2. Add/Update these lines:
    ```
-   EMAIL_USER=cstechsv2531@gmail.com
+   EMAIL_USER=vickysv1610@gmail.com
    EMAIL_PASSWORD=xxxx xxxx xxxx xxxx
-   CONTACT_EMAIL=cstechsv2531@gmail.com
+   CONTACT_EMAIL=vickysv1610@gmail.com
    ```
 3. Replace `xxxx xxxx xxxx xxxx` with your App Password (remove spaces)
 4. Save the file
@@ -66,7 +66,7 @@ const transporter = nodemailer.createTransport({
 
 1. Start backend server: `npm run dev` (in backend folder)
 2. Fill out the contact form on the website
-3. Check your email inbox (cstechsv2531@gmail.com)
+3. Check your email inbox (vickysv1610@gmail.com)
 4. You should receive:
    - **Email to gym:** Contact form message with sender details
    - **Email to sender:** Confirmation that message was received

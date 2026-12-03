@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import AuthLayout from './AuthLayout';
 import './Auth.css';
 
 const ForgotPassword = () => {
@@ -19,30 +20,42 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="auth-page page-content">
-        <div className="auth-card card">
-          <h1>Forgot Password</h1>
-          <p className="auth-sub">Enter your email to receive a reset link</p>
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Email</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            {message && <p className="success-msg">{message}</p>}
-            <button type="submit" className="btn btn-primary auth-btn" disabled={loading}>
-              {loading ? 'Sending...' : 'Send Reset Link'}
-            </button>
-          </form>
-          <p className="auth-link">
-            <Link to="/login">Back to Login</Link>
-          </p>
+    <AuthLayout
+      mode="forgot"
+      title="Reset Password"
+      subtitle="Enter your registered email to receive a reset link"
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <div className="auth-field">
+          <label htmlFor="forgot-email">Email</label>
+          <div className="auth-input-wrap">
+            <input
+              id="forgot-email"
+              type="email"
+              placeholder="example@gmail.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              autoFocus
+            />
+          </div>
         </div>
-    </div>
+
+        {message && <p className="auth-alert auth-alert--success">{message}</p>}
+
+        <button type="submit" className="auth-submit-btn" disabled={loading}>
+          {loading ? 'Sending...' : 'Send Reset Link'}
+        </button>
+
+        <Link to="/login" className="auth-outline-btn">
+          Back to Login
+        </Link>
+      </form>
+
+      <p className="auth-bottom-note">
+        Remembered your password? <Link to="/login">Login here</Link>
+      </p>
+    </AuthLayout>
   );
 };
 

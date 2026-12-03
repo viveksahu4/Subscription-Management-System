@@ -9,7 +9,7 @@ const createTransporter = () => {
   return nodemailer.createTransport({
     service: 'gmail',
     auth: {
-      user: process.env.EMAIL_USER || 'cstechsv2531@gmail.com',
+      user: process.env.EMAIL_USER || 'vickysv1610@gmail.com',
       pass: process.env.EMAIL_PASSWORD || '', // App password required for Gmail
     },
   });
@@ -28,14 +28,14 @@ router.post('/', [
     }
 
     const { name, email, message } = req.body;
-    const recipientEmail = process.env.CONTACT_EMAIL || 'cstechsv2531@gmail.com';
+    const recipientEmail = process.env.CONTACT_EMAIL || 'vickysv1610@gmail.com';
 
     // Create transporter
     const transporter = createTransporter();
 
     // Email content for gym owner
     const mailOptions = {
-      from: process.env.EMAIL_USER || 'cstechsv2531@gmail.com',
+      from: process.env.EMAIL_USER || 'vickysv1610@gmail.com',
       to: recipientEmail,
       subject: `New Contact Form Message from ${name}`,
       html: `
@@ -62,7 +62,7 @@ router.post('/', [
 
     // Optional: Send confirmation email to the sender
     const confirmationMailOptions = {
-      from: process.env.EMAIL_USER || 'cstechsv2531@gmail.com',
+      from: process.env.EMAIL_USER || 'vickysv1610@gmail.com',
       to: email,
       subject: 'Thank you for contacting The CStech Gym',
       html: `
@@ -79,7 +79,7 @@ router.post('/', [
           <p style="color: #666; font-size: 12px;">
             LPU Unimall, 7P44+855, Phagwara, Punjab - 144411<br>
             Phone: 8966977389, 9981068683<br>
-            Email: cstechsv2531@gmail.com
+            Email: vickysv1610@gmail.com
           </p>
         </div>
       `,

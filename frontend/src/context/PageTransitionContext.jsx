@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PageTransitionOverlay from '../components/PageTransitionOverlay';
 
@@ -6,27 +6,61 @@ const PageTransitionContext = createContext(null);
 
 export const usePageTransition = () => useContext(PageTransitionContext);
 
-const TRANSITION_DURATION = 2500;
+const NAVIGATE_DELAY = 260;
+const EXIT_DURATION = 180;
 
 export const PageTransitionProvider = ({ children }) => {
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [phase, setPhase] = useState('idle'); // 'idle' | 'entering' | 'exiting'
   const navigate = useNavigate();
   const location = useLocation();
+  const timersRef = useRef([]);
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  useEffect(() => () => clearTimers(), []);
 
   const handleDelayedNavigate = useCallback(
     (to) => {
-      if (location.pathname === to) return;
-      setIsTransitioning(true);
-      setTimeout(() => {
+      const currentFull = `${location.pathname}${location.hash}`;
+      if (currentFull === to) return;
+
+      // Same-page hash navigation shouldn't trigger full overlay
+      const [targetPath, targetHash] = to.split('#');
+      if (targetPath === location.pathname && targetHash) {
         navigate(to);
-        setIsTransitioning(false);
-      }, TRANSITION_DURATION);
+        return;
+      }
+
+      clearTimers();
+      setPhase('entering');
+
+      const navTimer = setTimeout(() => {
+        navigate(to);
+        if (!targetHash) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        setPhase('exiting');
+
+        const doneTimer = setTimeout(() => {
+          setPhase('idle');
+        }, EXIT_DURATION);
+
+        timersRef.current.push(doneTimer);
+      }, NAVIGATE_DELAY);
+
+      timersRef.current.push(navTimer);
     },
-    [navigate, location.pathname]
+    [navigate, location.pathname, location.hash]
   );
 
   useEffect(() => {
     const handleClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
       const link = e.target.closest('a[href^="/"]');
       if (!link) return;
       const href = link.getAttribute('href');
@@ -43,9 +77,11 @@ export const PageTransitionProvider = ({ children }) => {
   }, [handleDelayedNavigate]);
 
   return (
-    <PageTransitionContext.Provider value={{ handleDelayedNavigate, isTransitioning }}>
+    <PageTransitionContext.Provider
+      value={{ handleDelayedNavigate, isTransitioning: phase !== 'idle' }}
+    >
       {children}
-      <PageTransitionOverlay visible={isTransitioning} />
+      <PageTransitionOverlay phase={phase} />
     </PageTransitionContext.Provider>
   );
 };
