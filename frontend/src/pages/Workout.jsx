@@ -1,34 +1,59 @@
 import React from 'react';
-import './InfoPage.css';
+import ServicePageLayout from '../components/ServicePageLayout';
 
-const Workout = () => {
-  return (
-    <div className="info-page">
-      <section className="info-hero">
-        <h1>Workout</h1>
-        <p>Empower yourself to live a healthier life while reaching your goals</p>
-      </section>
-      <section className="info-content">
-        <div className="info-section">
-          <p>
-            If you haven't worked out in a long time, or you are simply starting for the first time, your core objective for the first few weeks will be to learn the right form of each exercise and to build a base strength and stability. This will set a good foundation for your workout program. At Latitude One – The Gym, we strive to empower you to live a healthier life while reaching your goals.
-          </p>
-          <p>
-            We amalgamate result-based personal training, an on-site physical therapy practice, massage therapy, nutrition services, and many more wellness solutions to take your health beyond the gym floor. Your journey doesn't end after your workout. We go beyond the typical personal training studio and we believe health is a full circle: it takes improving all aspects of your well-being to get you in the best shape of your life.
-          </p>
-          <p>
-            Drawing from our personal experiences, we decided to create an environment where you have a health and wellness team centered around your fitness training to address all of your needs and help you become the athlete you were always meant to be. We empower you with education and support you with a community. We train with heart!
-          </p>
-          <p>
-            For the first four weeks, we will be doing a warm-up and two exercises every day. For many individuals, who are used to doing a lot of isolation exercises i.e., calf raises and bicep curls, you might think that to exercises is barely a workout. But the difference here is that we are doing compound exercises that work the largest muscle groups, which means more definition in your muscles and a higher amount of fat is burned.
-          </p>
-          <p className="info-cta">
-            Join Latitude One – The Gym, the best fitness club in Phagwara, Punjab offering specialized workout services at inexpensive prices!
-          </p>
-        </div>
-      </section>
+const PILLARS = [
+  { title: 'Form-First Foundation', desc: 'Master safe movement patterns in your opening weeks to build stability and confidence.' },
+  { title: 'Compound Strength', desc: 'Multi-joint lifts that recruit major muscle groups for higher definition and calorie burn.' },
+  { title: 'On-Site Recovery Support', desc: 'Integrated physical guidance, massage recovery, and nutrition alignment beyond the gym floor.' },
+  { title: 'Community Accountability', desc: 'Supportive trainers and fellow members who keep you consistent week after week.' },
+];
+
+const Workout = () => (
+  <ServicePageLayout
+    eyebrow="HEALTH & FITNESS"
+    title="Workout & Personal Coaching"
+    subtitle="Empower yourself with structured compound training, attentive form coaching, and a full-circle wellness team focused on long-term results."
+    highlights={[
+      { value: '4-Week', label: 'Beginner Onboarding' },
+      { value: 'Compound', label: 'Full-Body Efficiency' },
+      { value: 'Coach-Led', label: 'Form & Progression' },
+    ]}
+    ctaTitle="Start Training With Purpose"
+    ctaText="Join The CStech Gym in Phagwara and get a structured workout plan matched to your fitness level."
+  >
+    <div className="service-card">
+      <h2>Build Your Foundation First</h2>
+      <p>
+        Whether you are returning after a break or stepping onto the gym floor for the very first
+        time, your opening weeks at <strong>The CStech Gym</strong> focus on mastering clean
+        exercise form, joint stability, and sustainable baseline strength.
+      </p>
+      <p>
+        Health is a full circle — that is why we bring together result-based personal training,
+        recovery therapy, and nutrition services so your progress continues long after your last set.
+      </p>
     </div>
-  );
-};
+
+    <div className="service-card">
+      <h2>Why Compound Training Works Faster</h2>
+      <p>
+        Instead of wasting hours on isolated movements alone, our structured 4-week ramp-up
+        combines thorough warm-ups with compound exercises that engage multiple major muscle groups
+        at once — building crisp muscle definition while maximizing fat burn.
+      </p>
+      <div className="service-feature-grid">
+        {PILLARS.map((item) => (
+          <div key={item.title} className="service-feature-item">
+            <span className="service-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>{item.title}</strong>
+              <span>{item.desc}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </ServicePageLayout>
+);
 
 export default Workout;

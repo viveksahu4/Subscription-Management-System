@@ -1,37 +1,55 @@
 import React from 'react';
-import './InfoPage.css';
+import ServicePageLayout from '../components/ServicePageLayout';
 
-const Swimming = () => {
-  return (
-    <div className="info-page">
-      <section className="info-hero">
-        <h1>Swimming</h1>
-        <p>The ideal match for a complete cardio workout</p>
-      </section>
-      <section className="info-content">
-        <div className="info-section">
-          <p>
-            At Latitude One – The Gym, which is rated at the best fitness club in Phagwara, offers swimming pool services along with an array of other services including cardio, spinning, body sculpting, power yoga, aerobics, Pilates, strength training, and a lot more.
-          </p>
-          <p>
-            Swimming is the ideal match for you if you don't love working up a sweat but do love the benefits of a cardio workout. The water keeps you cool, even as your heart gets a great workout. You'll probably be able to keep yourself going for a longer time than if you were running. That's because it is pleasurable and calm on your joints and muscles.
-          </p>
-          <p>
-            The team of professionally experienced trainers we have always recommend to plan on doing 2 ½ hours of swimming every week, or combine it with other cardio workouts. You can set your own pace, going as fast as you like. Most people swim laps in the pool. If you swim in a lake or ocean, make sure you know how to stay safe in the open water with currents.
-          </p>
-          <p>
-            Swimming is just about as good as it gets for a complete workout. If you are pregnant, the buoyancy of the water will take stress off your joints. If you swam before you become pregnant, you will likely be able to continue swimming unless you have an issue with your pregnancy. It is a great aerobic workout for the ones with arthritis.
-          </p>
-          <p>
-            According to our highly skilled trainers at Latitude One – The Gym, swimming is one of the wonderful choices if you have low back pain. Warm water can be really soothing. Moreover, if you have diabetes, an aerobic activity like swimming can be an essential part of your diabetes treatment plan. It will certainly help you burn calories, lose weight, and keep your blood sugars under control.
-          </p>
-          <p className="info-cta">
-            Join Latitude One – The Gym, the best fitness club in Phagwara, Punjab offering the biggest Swimming Pool!
-          </p>
-        </div>
-      </section>
+const SWIM_BENEFITS = [
+  { title: 'Zero Joint Impact', desc: 'Water buoyancy cushions knees, hips, and ankles while engaging every major muscle.' },
+  { title: 'Cool & Refreshing Cardio', desc: 'Train longer without overheating — ideal for building aerobic stamina comfortably.' },
+  { title: 'Lower Back & Arthritis Relief', desc: 'Soothing warm-water resistance eases stiffness and supports safe rehabilitation.' },
+  { title: 'Metabolic & Sugar Control', desc: 'Burns steady calories and supports healthy weight and blood-sugar management.' },
+];
+
+const Swimming = () => (
+  <ServicePageLayout
+    eyebrow="AQUATIC CARDIO"
+    title="Swimming Pool"
+    subtitle="The ideal low-impact match for a complete cardiovascular and full-body endurance workout — cool, refreshing, and gentle on joints."
+    highlights={[
+      { value: '2.5 hrs/wk', label: 'Trainer Recommended' },
+      { value: 'Zero Impact', label: 'Joint-Friendly' },
+      { value: 'All Ages', label: 'Lap & Guided Swim' },
+    ]}
+    ctaTitle="Dive Into Better Stamina"
+    ctaText="Join The CStech Gym in Phagwara and get access to one of the city's finest indoor swimming pools."
+  >
+    <div className="service-card">
+      <h2>Complete Cardio Without The Joint Strain</h2>
+      <p>
+        If you want the full heart-health and fat-burning benefits of cardio without high-impact
+        pounding, swimming at <strong>The CStech Gym</strong> is your ideal match. The water keeps
+        your body cool while delivering full-body resistance from head to toe.
+      </p>
+      <p>
+        Our experienced trainers recommend aiming for <strong>2.5 hours of swimming per week</strong>{' '}
+        — either as dedicated lap sessions at your own pace or paired with strength, yoga, or
+        cycling workouts.
+      </p>
     </div>
-  );
-};
+
+    <div className="service-card">
+      <h2>Why Members Love Pool Training</h2>
+      <div className="service-feature-grid">
+        {SWIM_BENEFITS.map((item) => (
+          <div key={item.title} className="service-feature-item">
+            <span className="service-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>{item.title}</strong>
+              <span>{item.desc}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </ServicePageLayout>
+);
 
 export default Swimming;
