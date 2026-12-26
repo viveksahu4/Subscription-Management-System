@@ -27,23 +27,26 @@ export const EyeIcon = ({ visible }) =>
     </svg>
   );
 
+// Public-dir assets live under Vite's base path (e.g. /<repo>/auth-gym-1.jpg).
+const asset = (file) => `${import.meta.env.BASE_URL}${file.replace(/^\//, '')}`;
+
 const SLIDES = [
   {
-    image: '/auth-gym-1.jpg',
+    image: asset('/auth-gym-1.jpg'),
     position: 'center 15%',
     tag: 'Strength & Conditioning',
     quote:
       'Train with purpose every single day. Modern equipment, certified coaches, and plans tailored to your goals.',
   },
   {
-    image: '/auth-gym-1.jpg',
+    image: asset('/auth-gym-1.jpg'),
     position: '28% 12%',
     tag: 'Personal Coaching & Diet',
     quote:
       'Track your memberships, nutrition counseling, and fitness milestones effortlessly from one member dashboard.',
   },
   {
-    image: '/auth-gym-1.jpg',
+    image: asset('/auth-gym-1.jpg'),
     position: '72% 12%',
     tag: 'Spa, Pool & Recovery',
     quote:

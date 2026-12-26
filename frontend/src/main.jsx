@@ -7,9 +7,11 @@ import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
 import './styles/dark-theme.css';
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <ThemeProvider>
         <AuthProvider>
           <App />

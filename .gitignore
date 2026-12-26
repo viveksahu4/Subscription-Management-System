@@ -1,0 +1,9 @@
+# Build output
+frontend/dist
+dist
+
+# Local env files
+.env
+
+# Editor / OS
+.DS_Store

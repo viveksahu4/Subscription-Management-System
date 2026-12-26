@@ -63,8 +63,17 @@ export const PageTransitionProvider = ({ children }) => {
       }
       const link = e.target.closest('a[href^="/"]');
       if (!link) return;
-      const href = link.getAttribute('href');
+      // <Link> renders hrefs prefixed with Vite's base path (e.g. /<repo>/about);
+      // strip it so react-router receives an app-relative path.
+      const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+      let href = link.getAttribute('href');
       if (!href || !href.startsWith('/')) return;
+      if (base) {
+        if (href !== base && !href.startsWith(`${base}/`) && !href.startsWith(`${base}#`) && !href.startsWith(`${base}?`)) {
+          return;
+        }
+        href = href.slice(base.length) || '/';
+      }
       if (link.getAttribute('target') === '_blank') return;
       if (link.hasAttribute('data-no-transition')) return;
 

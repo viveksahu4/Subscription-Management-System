@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+// Set VITE_API_URL (e.g. https://your-backend.onrender.com/api) to point the
+// static build at a hosted backend. Defaults to the local dev proxy '/api'.
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL || '/api',
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -16,7 +18,7 @@ api.interceptors.response.use(
   (err) => {
     if (err.response?.status === 401) {
       localStorage.removeItem('token');
-      window.location.href = '/login';
+      window.location.href = `${import.meta.env.BASE_URL}login`;
     }
     return Promise.reject(err);
   }
