@@ -1,6 +1,12 @@
 # Gym Subscription Management System
 
-A full-stack Gym Subscription Management System built using the MERN Stack (MongoDB, Express.js, React.js, Node.js) and deployed on AWS Cloud using Docker containerization.
+### 🚀 [Live Demo — Open the App](https://viveksahu4.github.io/Subscription-Management-System/)
+
+> **Live Frontend:** https://viveksahu4.github.io/Subscription-Management-System/  
+> **Live Backend API:** https://gym-subscription-api.onrender.com/api/health  
+> **Stack:** React + Vite on GitHub Pages · Express API on Render · MongoDB Atlas · Razorpay Checkout (Test Mode)
+
+A full-stack Gym Subscription Management System built using the MERN Stack (MongoDB, Express.js, React.js, Node.js). The project originally included an AWS/Docker deployment design; the live deployment runs on GitHub Pages, Render, and MongoDB Atlas.
 
 The application provides secure JWT-based authentication, role-based access control, subscription plan management, user administration, reporting, and cloud monitoring capabilities.
 
@@ -124,11 +130,9 @@ JWT_SECRET=your_secret_key
 5. Protected routes verify authentication.
 6. Backend middleware validates JWT on protected APIs.
 
-## Default Admin Account
+## Admin Access
 
-Email: [admin@gym.com](mailto:admin@gym.com)
-
-Password: admin123
+Admin credentials are not published in this repository. The seed script creates the default admin for local setup; change the password before deploying and keep production credentials private (for example, in Render environment variables).
 
 ## AWS Architecture
 
